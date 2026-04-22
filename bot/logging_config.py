@@ -1,0 +1,16 @@
+import logging
+import os
+
+def setup_logging():
+    log_dir = "logs"
+    if not os.path.exists(log_dir):
+        os.makedirs(log_dir)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(levelname)s - %(message)s',
+        handlers=[
+            logging.FileHandler(os.path.join(log_dir, "trading_bot.log")),
+            logging.StreamHandler() # Optional: remove if you want cleaner CLI output
+        ]
+    )
