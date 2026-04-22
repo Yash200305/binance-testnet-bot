@@ -22,30 +22,39 @@ A lightweight, command-line Python trading bot built for the Binance Futures Tes
    ```bash
    git clone <your-repository-url>
    cd trading_bot
+   ```
 
-   Install the required dependencies:
+2. **Install the required dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Bash
-pip install -r requirements.txt
-Configure Environment Variables:
-Create a .env file in the root directory (do not commit this file) and add your Binance Testnet credentials:
+3. **Configure Environment Variables:**
+   Create a `.env` file in the root directory (do not commit this file) and add your Binance Testnet credentials:
+   ```text
+   BINANCE_API_KEY=your_testnet_api_key_here
+   BINANCE_API_SECRET=your_testnet_secret_key_here
+   ```
 
-Plaintext
-BINANCE_API_KEY=your_testnet_api_key_here
-BINANCE_API_SECRET=your_testnet_secret_key_here
-💻 Usage
-The bot is executed via the run.py script using command-line arguments. It accepts inputs for the trading symbol, order side, order type, quantity, and price.
+## 💻 Usage
 
-Market Order Example
+The bot is executed via the `run.py` script using command-line arguments. It accepts inputs for the trading symbol, order side, order type, quantity, and price.
+
+### **Market Order Example**
 Places a MARKET order to instantly buy 0.01 BTC:
-
+```bash
 python run.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
-Limit Order Example
-Places a LIMIT order to sell 0.01 BTC at a specific price:
+```
 
+### **Limit Order Example**
+Places a LIMIT order to sell 0.01 BTC at a specific price:
+```bash
 python run.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price 95000
-📂 Project Structure
-Plaintext
+```
+
+## 📂 Project Structure
+
+```text
 trading_bot/
 │
 ├── bot/
@@ -61,3 +70,4 @@ trading_bot/
 ├── README.md              # Project documentation
 ├── requirements.txt       # Dependency list
 └── run.py                 # Convenience script for CLI execution
+```
